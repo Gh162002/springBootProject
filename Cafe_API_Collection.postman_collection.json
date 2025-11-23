@@ -1,0 +1,324 @@
+{
+	"info": {
+		"_postman_id": "cafe-api-ghada-mahmoud",
+		"name": "Café API - Ghada Mahmoud",
+		"description": "Collection complète pour tester les endpoints Commande, Detail_Commande et Promotion",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "COMMANDE",
+			"item": [
+				{
+					"name": "GET - Toutes les commandes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/commande",
+							"host": ["{{baseUrl}}"],
+							"path": ["commande"]
+						}
+					}
+				},
+				{
+					"name": "GET - Commande par ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/commande/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["commande", "1"]
+						}
+					}
+				},
+				{
+					"name": "POST - Créer une commande",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"totalCommande\": 250.75,\n  \"dateCommande\": \"2024-01-20\",\n  \"statuCommande\": \"EN_COURS\",\n  \"clientId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/commande",
+							"host": ["{{baseUrl}}"],
+							"path": ["commande"]
+						}
+					}
+				},
+				{
+					"name": "PUT - Mettre à jour une commande",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"totalCommande\": 300.0,\n  \"dateCommande\": \"2024-01-20\",\n  \"statuCommande\": \"LIVREE\",\n  \"clientId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/commande/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["commande", "1"]
+						}
+					}
+				},
+				{
+					"name": "DELETE - Supprimer une commande",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/commande/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["commande", "1"]
+						}
+					}
+				},
+				{
+					"name": "DELETE - Supprimer toutes les commandes",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/commande",
+							"host": ["{{baseUrl}}"],
+							"path": ["commande"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "DETAIL_COMMANDE",
+			"item": [
+				{
+					"name": "GET - Tous les détails de commande",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/dc",
+							"host": ["{{baseUrl}}"],
+							"path": ["dc"]
+						}
+					}
+				},
+				{
+					"name": "GET - Détail de commande par ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/dc/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["dc", "1"]
+						}
+					}
+				},
+				{
+					"name": "POST - Créer un détail de commande",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"quantiteArticle\": 5,\n  \"sousTotalDetailArticle\": 75.0,\n  \"sousTotalDetailCommandeApresPromo\": 67.5,\n  \"articleId\": 1,\n  \"commandeId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/dc",
+							"host": ["{{baseUrl}}"],
+							"path": ["dc"]
+						}
+					}
+				},
+				{
+					"name": "PUT - Mettre à jour un détail de commande",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"quantiteArticle\": 10,\n  \"sousTotalDetailArticle\": 150.0,\n  \"sousTotalDetailCommandeApresPromo\": 135.0,\n  \"articleId\": 1,\n  \"commandeId\": 1\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/dc/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["dc", "1"]
+						}
+					}
+				},
+				{
+					"name": "DELETE - Supprimer un détail de commande",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/dc/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["dc", "1"]
+						}
+					}
+				},
+				{
+					"name": "DELETE - Supprimer tous les détails de commande",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/dc",
+							"host": ["{{baseUrl}}"],
+							"path": ["dc"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "PROMOTION",
+			"item": [
+				{
+					"name": "GET - Toutes les promotions",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/promotion",
+							"host": ["{{baseUrl}}"],
+							"path": ["promotion"]
+						}
+					}
+				},
+				{
+					"name": "GET - Promotion par ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/promotion/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["promotion", "1"]
+						}
+					}
+				},
+				{
+					"name": "POST - Créer une promotion",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pourcentagePromotion\": \"15%\",\n  \"dateDebutPromo\": \"2024-02-01\",\n  \"dateFinPromo\": \"2024-02-28\",\n  \"articleIds\": [1, 2]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/promotion",
+							"host": ["{{baseUrl}}"],
+							"path": ["promotion"]
+						}
+					}
+				},
+				{
+					"name": "POST - Promotion avec plusieurs articles",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pourcentagePromotion\": \"20%\",\n  \"dateDebutPromo\": \"2024-01-01\",\n  \"dateFinPromo\": \"2024-01-31\",\n  \"articleIds\": [1, 2, 3, 4, 5]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/promotion",
+							"host": ["{{baseUrl}}"],
+							"path": ["promotion"]
+						}
+					}
+				},
+				{
+					"name": "PUT - Mettre à jour une promotion",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"pourcentagePromotion\": \"25%\",\n  \"dateDebutPromo\": \"2024-02-01\",\n  \"dateFinPromo\": \"2024-02-28\",\n  \"articleIds\": [1, 2, 3, 4]\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/promotion/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["promotion", "1"]
+						}
+					}
+				},
+				{
+					"name": "DELETE - Supprimer une promotion",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/promotion/1",
+							"host": ["{{baseUrl}}"],
+							"path": ["promotion", "1"]
+						}
+					}
+				},
+				{
+					"name": "DELETE - Supprimer toutes les promotions",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/promotion",
+							"host": ["{{baseUrl}}"],
+							"path": ["promotion"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8088/ghadaProject",
+			"type": "string"
+		}
+	]
+}
+
